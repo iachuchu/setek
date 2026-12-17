@@ -1,0 +1,527 @@
+https://script.google.com/macros/s/AKfycbzZ1nocWdwCu_31PIzPGd0mnKbsir5O-ebH30nyLBghZuJVTdTuxvT1lgUKW2sdu-f9oQ/exec
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>세특 바이트 카운터 및 제출 포털</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="text"], input[type="password"], input[type="number"] {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #4b5563; color: #fff; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-outline { background: #fff; color: #374151; border: 1px solid #cbd5e1; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .byte-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .over {
+      color: #dc2626;
+      font-weight: 700;
+    }
+    .ok-byte {
+      color: #059669;
+      font-weight: 700;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      font-family: inherit;
+      resize: vertical;
+    }
+    textarea[readonly] {
+      background: #f9fafb;
+      color: #374151;
+    }
+    .msg {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-sub {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .badge-draft {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .preview-text {
+      max-height: 120px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>세특 바이트 카운터 및 제출 포털</h1>
+      <p class="subtitle">입장 코드로 초안을 불러와 목표 바이트(기본 1,500B) 이내로 수정 후 제출하세요.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabStudentBtn" onclick="switchTab('student')">학생용 작성·제출</button>
+        <button type="button" class="tab-btn" id="tabTeacherBtn" onclick="switchTab('teacher')">교사용 전체 조회</button>
+      </div>
+
+      <!-- 학생용 화면 -->
+      <div id="studentView">
+        <div class="row">
+          <input type="text" id="studentCodeInput" placeholder="입장 코드 입력" />
+          <button type="button" class="btn-primary" id="loadBtn" onclick="loadStudent()">불러오기</button>
+        </div>
+        <div id="studentMsg" class="msg"></div>
+
+        <div id="studentWorkspace" class="hidden" style="margin-top: 18px;">
+          <div class="info-bar">
+            <div><strong>학번:</strong> <span id="stNo">-</span></div>
+            <div><strong>이름:</strong> <span id="stName">-</span></div>
+            <div><strong>상태:</strong> <span id="stStatus">-</span></div>
+            <div>
+              <strong>목표 바이트:</strong>
+              <input type="number" id="targetBytesInput" value="1500" min="100" max="20000" style="width: 95px; padding: 4px 8px;" oninput="updateByteCount()" /> B
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label for="originalDraftArea">선생님 초안 (참고용)</label>
+            <textarea id="originalDraftArea" rows="6" readonly></textarea>
+            <div style="font-size: 12px; color: #6b7280; margin-top: 4px;">
+              초안 바이트: <span id="originalByteCount">0</span> B
+            </div>
+          </div>
+
+          <div class="byte-box">
+            <div>현재 바이트: <strong id="currentBytes">0 B</strong></div>
+            <div>목표 기준: <strong id="targetDisplay">1,500 B</strong></div>
+            <div id="remainBytesBox">남은 바이트: <strong class="ok-byte">1,500 B</strong></div>
+          </div>
+
+          <div>
+            <label for="studentDraftArea">내 세특 수정 및 작성</label>
+            <textarea id="studentDraftArea" rows="10" oninput="updateByteCount()" placeholder="여기에 세특 내용을 수정하거나 작성하세요."></textarea>
+          </div>
+
+          <div class="row" style="margin-top: 14px;">
+            <button type="button" class="btn-secondary" id="saveDraftBtn" onclick="submitStudent('draft')">임시 저장</button>
+            <button type="button" class="btn-success" id="submitFinalBtn" onclick="submitStudent('submitted')">최종 제출</button>
+            <button type="button" class="btn-outline" onclick="copyCurrentText()">작성 내용 복사</button>
+          </div>
+          <div id="saveMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <!-- 교사용 화면 -->
+      <div id="teacherView" class="hidden">
+        <div class="row">
+          <input type="password" id="teacherPwInput" placeholder="교사용 비밀번호 입력" />
+          <button type="button" class="btn-primary" id="teacherLoadBtn" onclick="loadAllStudents()">전체 현황 조회</button>
+        </div>
+        <div id="teacherMsg" class="msg"></div>
+        <div id="teacherTableWrap" style="overflow-x: auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 2단계에서 배포 후 복사한 웹 앱 URL을 아래 따옴표 안에 붙여넣으세요.
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZ1nocWdwCu_31PIzPGd0mnKbsir5O-ebH30nyLBghZuJVTdTuxvT1lgUKW2sdu-f9oQ/exec
+";
+
+    let currentCode = "";
+
+    // 한글/한자 등 비-ASCII 문자는 3바이트, 영문/숫자/기호는 1바이트, 줄바꿈(\n)은 2바이트(CRLF 기준)로 계산
+    function getByteLength(str) {
+      if (!str) return 0;
+      const normalized = str.replace(/\r\n/g, "\n");
+      let bytes = 0;
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        if (code === 10) {
+          bytes += 2;
+        } else if (code <= 0x7f) {
+          bytes += 1;
+        } else {
+          bytes += 3;
+        }
+      }
+      return bytes;
+    }
+
+    function switchTab(tab) {
+      const isStudent = tab === "student";
+      document.getElementById("studentView").classList.toggle("hidden", !isStudent);
+      document.getElementById("teacherView").classList.toggle("hidden", isStudent);
+      document.getElementById("tabStudentBtn").classList.toggle("active", isStudent);
+      document.getElementById("tabTeacherBtn").classList.toggle("active", !isStudent);
+    }
+
+    function updateByteCount() {
+      const text = document.getElementById("studentDraftArea").value || "";
+      const current = getByteLength(text);
+      const target = Math.max(1, Number(document.getElementById("targetBytesInput").value) || 1500);
+      const diff = target - current;
+
+      document.getElementById("currentBytes").textContent = `${current.toLocaleString()} B`;
+      document.getElementById("targetDisplay").textContent = `${target.toLocaleString()} B`;
+
+      const remainBox = document.getElementById("remainBytesBox");
+      if (diff >= 0) {
+        remainBox.innerHTML = `남은 바이트: <strong class="ok-byte">${diff.toLocaleString()} B</strong>`;
+      } else {
+        remainBox.innerHTML = `초과 바이트: <strong class="over">${Math.abs(diff).toLocaleString()} B 초과</strong>`;
+      }
+    }
+
+    async function loadStudent() {
+      const code = document.getElementById("studentCodeInput").value.trim();
+      const msgEl = document.getElementById("studentMsg");
+      if (!code) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "입장 코드를 입력해 주세요.";
+        return;
+      }
+      if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbzZ1nocWdwCu_31PIzPGd0mnKbsir5O-ebH30nyLBghZuJVTdTuxvT1lgUKW2sdu-f9oQ/exec
+")) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "SCRIPT_URL이 아직 설정되지 않았습니다.";
+        return;
+      }
+
+      const loadBtn = document.getElementById("loadBtn");
+      loadBtn.disabled = true;
+      msgEl.style.color = "#374151";
+      msgEl.textContent = "불러오는 중입니다...";
+
+      try {
+        const url = `${SCRIPT_URL}?action=student&code=${encodeURIComponent(code)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.ok) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = data.message || "불러오기에 실패했습니다.";
+          document.getElementById("studentWorkspace").classList.add("hidden");
+          return;
+        }
+
+        currentCode = code;
+        document.getElementById("stNo").textContent = data.no || "-";
+        document.getElementById("stName").textContent = data.name || "-";
+        document.getElementById("stStatus").textContent = data.status === "submitted" ? "제출 완료" : "작성 중";
+        document.getElementById("targetBytesInput").value = data.target || 1500;
+        document.getElementById("originalDraftArea").value = data.original || "";
+        document.getElementById("originalByteCount").textContent = getByteLength(data.original || "").toLocaleString();
+        document.getElementById("studentDraftArea").value = data.draft || "";
+        document.getElementById("saveMsg").textContent = "";
+
+        updateByteCount();
+        document.getElementById("studentWorkspace").classList.remove("hidden");
+        msgEl.style.color = "#059669";
+        msgEl.textContent = `${data.name || "학생"} 님의 데이터를 불러왔습니다.`;
+      } catch (err) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "통신 오류가 발생했습니다. 웹 앱 배포 설정을 확인해 주세요.";
+      } finally {
+        loadBtn.disabled = false;
+      }
+    }
+
+    async function submitStudent(statusType) {
+      const saveMsg = document.getElementById("saveMsg");
+      if (!currentCode) {
+        saveMsg.style.color = "#dc2626";
+        saveMsg.textContent = "먼저 입장 코드로 불러오기를 진행해 주세요.";
+        return;
+      }
+
+      const draft = document.getElementById("studentDraftArea").value || "";
+      const target = Math.max(1, Number(document.getElementById("targetBytesInput").value) || 1500);
+      const current = getByteLength(draft);
+
+      if (statusType === "submitted" && current > target) {
+        const proceed = confirm(
+          `현재 ${current.toLocaleString()} B로 목표(${target.toLocaleString()} B)를 ${(current - target).toLocaleString()} B 초과했습니다. 그래도 최종 제출할까요?`
+        );
+        if (!proceed) return;
+      }
+
+      const saveBtn = document.getElementById("saveDraftBtn");
+      const subBtn = document.getElementById("submitFinalBtn");
+      saveBtn.disabled = true;
+      subBtn.disabled = true;
+      saveMsg.style.color = "#374151";
+      saveMsg.textContent = statusType === "submitted" ? "최종 제출 중입니다..." : "임시 저장 중입니다...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            code: currentCode,
+            draft: draft,
+            status: statusType,
+            target: target
+          })
+        });
+        const data = await res.json();
+
+        if (!data.ok) {
+          saveMsg.style.color = "#dc2626";
+          saveMsg.textContent = data.message || "저장에 실패했습니다.";
+          return;
+        }
+
+        document.getElementById("stStatus").textContent = statusType === "submitted" ? "제출 완료" : "작성 중";
+        saveMsg.style.color = "#059669";
+        saveMsg.textContent = statusType === "submitted"
+          ? "최종 제출이 완료되었습니다!"
+          : "임시 저장이 완료되었습니다!";
+      } catch (err) {
+        saveMsg.style.color = "#dc2626";
+        saveMsg.textContent = "저장 중 오류가 발생했습니다.";
+      } finally {
+        saveBtn.disabled = false;
+        subBtn.disabled = false;
+      }
+    }
+
+    function copyCurrentText() {
+      const text = document.getElementById("studentDraftArea").value || "";
+      navigator.clipboard.writeText(text).then(() => {
+        const saveMsg = document.getElementById("saveMsg");
+        saveMsg.style.color = "#2563eb";
+        saveMsg.textContent = "작성 중인 내용이 클립보드에 복사되었습니다.";
+      });
+    }
+
+    async function loadAllStudents() {
+      const pw = document.getElementById("teacherPwInput").value;
+      const msgEl = document.getElementById("teacherMsg");
+      const wrap = document.getElementById("teacherTableWrap");
+
+      if (!pw) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "교사용 비밀번호를 입력해 주세요.";
+        return;
+      }
+
+      const btn = document.getElementById("teacherLoadBtn");
+      btn.disabled = true;
+      msgEl.style.color = "#374151";
+      msgEl.textContent = "전체 현황을 불러오는 중입니다...";
+      wrap.innerHTML = "";
+
+      try {
+        const url = `${SCRIPT_URL}?action=all&pw=${encodeURIComponent(pw)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.ok) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = data.message || "조회에 실패했습니다.";
+          return;
+        }
+
+        const list = data.data || [];
+        msgEl.style.color = "#059669";
+        msgEl.textContent = `총 ${list.length}명 조회 완료`;
+
+        if (list.length === 0) {
+          wrap.innerHTML = "<p>등록된 학생 데이터가 없습니다.</p>";
+          return;
+        }
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>학번</th>
+                <th>이름</th>
+                <th>상태</th>
+                <th>현재/목표</th>
+                <th>학생 수정본</th>
+                <th>제출일시</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        for (const item of list) {
+          const draftText = item.draft || "";
+          const curB = getByteLength(draftText);
+          const tgtB = Number(item.target) || 1500;
+          const isOver = curB > tgtB;
+          const badge = item.status === "submitted"
+            ? `<span class="badge-sub">제출 완료</span>`
+            : `<span class="badge-draft">작성 중</span>`;
+
+          html += `
+            <tr>
+              <td>${escapeHtml(String(item.no || ""))}</td>
+              <td>${escapeHtml(String(item.name || ""))}</td>
+              <td>${badge}</td>
+              <td class="${isOver ? "over" : ""}">${curB.toLocaleString()} / ${tgtB.toLocaleString()} B</td>
+              <td><div class="preview-text">${escapeHtml(draftText)}</div></td>
+              <td>${escapeHtml(String(item.updatedAt || ""))}</td>
+            </tr>
+          `;
+        }
+
+        html += `</tbody></table>`;
+        wrap.innerHTML = html;
+      } catch (err) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "조회 중 오류가 발생했습니다.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
